@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Slinko · Suports NFC, ressenyes, WhatsApp i webs per a negocis</title>
+<script>try{var c=document.createElement("canvas");if(c.getContext("webgl")||c.getContext("experimental-webgl"))document.documentElement.classList.add("js3d")}catch(e){}</script>
+<title>Slinko · Més ressenyes i clients per al teu negoci</title>
 <meta name="description" content="Slinko: suports NFC per a ressenyes, gestió de ressenyes, atenció per WhatsApp i webs per a comerços, bars i restaurants.">
 <link rel="canonical" href="https://slinko.es/">
-<meta property="og:title" content="Slinko">
+<meta property="og:title" content="Slinko · Més ressenyes i clients per al teu negoci">
 <meta property="og:description" content="Suports NFC per a ressenyes, gestió de ressenyes, atenció per WhatsApp i webs per a negocis. / Soportes NFC para reseñas, gestión de reseñas, atención por WhatsApp y webs para negocios.">
 <meta property="og:url" content="https://slinko.es/">
 <meta property="og:type" content="website">
@@ -595,7 +596,8 @@ mark.undrawn { background-size: 0% 100%; transition: none; }
 }
 /* ---------- Portada 3D ---------- */
 .h3d { display: none; position: relative; height: 240vh; }
-.h3d.ready { display: block; }
+.h3d.ready, .js3d .h3d { display: block; }
+.h3d.no3d { display: none !important; }
 .h3d-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #c4c2bc; }
 #h3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s ease; }
 .h3d.live #h3d-canvas { opacity: 1; }
@@ -1674,9 +1676,9 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
   var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
   var anchors = { nfc: 'serveis', ressenyes: 'serveis', whatsapp: 'serveis', webs: 'serveis', 't-nfc': 'serveis', 't-ressenyes': 'serveis', 't-whatsapp': 'serveis', 't-webs': 'serveis', testimonis: 'serveis' };
   var titles = {
-    ca: { inici: 'Slinko', serveis: 'Serveis · Slinko', testimonis: 'Testimonis · Slinko', contacte: 'Contacte · Slinko', 'avis-legal': 'Avís legal · Slinko', privacitat: 'Privacitat · Slinko', cookies: 'Cookies · Slinko' },
-    en: { inici: 'Slinko', serveis: 'Services · Slinko', testimonis: 'Testimonials · Slinko', contacte: 'Contact · Slinko', 'avis-legal': 'Legal notice · Slinko', privacitat: 'Privacy · Slinko', cookies: 'Cookies · Slinko' },
-    es: { inici: 'Slinko', serveis: 'Servicios · Slinko', testimonis: 'Testimonios · Slinko', contacte: 'Contacto · Slinko', 'avis-legal': 'Aviso legal · Slinko', privacitat: 'Privacidad · Slinko', cookies: 'Cookies · Slinko' }
+    ca: { inici: 'Slinko · Més ressenyes i clients per al teu negoci', serveis: 'Serveis · Slinko', testimonis: 'Testimonis · Slinko', contacte: 'Contacte · Slinko', 'avis-legal': 'Avís legal · Slinko', privacitat: 'Privacitat · Slinko', cookies: 'Cookies · Slinko' },
+    en: { inici: 'Slinko · More reviews and customers for your business', serveis: 'Services · Slinko', testimonis: 'Testimonials · Slinko', contacte: 'Contact · Slinko', 'avis-legal': 'Legal notice · Slinko', privacitat: 'Privacy · Slinko', cookies: 'Cookies · Slinko' },
+    es: { inici: 'Slinko · Más reseñas y clientes para tu negocio', serveis: 'Servicios · Slinko', testimonis: 'Testimonios · Slinko', contacte: 'Contacto · Slinko', 'avis-legal': 'Aviso legal · Slinko', privacitat: 'Privacidad · Slinko', cookies: 'Cookies · Slinko' }
   };
   var current = 'inici';
 
