@@ -17,6 +17,8 @@
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://slinko.es/icon-512.png">
+<!-- Estadístiques de visites (Umami, sense cookies). ID del web a cloud.umami.is. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8fb703a8-3ec3-4b0d-bb0b-8f6de6ef44e8" data-auto-track="false" data-domains="slinko.es,www.slinko.es" onload="window.slkTrack&&slkTrack()"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,900&family=Hanken+Grotesk:wght@400;500;600;700&family=Reenie+Beanie&display=swap">
@@ -1010,7 +1012,7 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
         </p>
         <div class="cta-row">
           <a class="btn btn-solid" href="#contacte"><span lang="ca">Demana una proposta</span><span lang="es">Solicita una propuesta</span><span lang="en">Request a proposal</span></a>
-          <a class="btn btn-ghost" href="tel:+34621253470"><span><span lang="ca">Truca'ns</span><span lang="es">Llámanos</span><span lang="en">Call us</span> · 621 25 34 70</span></a>
+          <a class="btn btn-ghost" href="tel:+34621253470" data-umami-event="trucada" data-umami-event-pagina="inici"><span><span lang="ca">Truca'ns</span><span lang="es">Llámanos</span><span lang="en">Call us</span> · 621 25 34 70</span></a>
         </div>
       </div>
       <div class="collage">
@@ -1183,7 +1185,7 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
       </div>
       <div class="cta-row">
         <a class="btn btn-solid" href="#contacte"><span lang="ca">Contacta'ns</span><span lang="es">Contáctanos</span><span lang="en">Contact us</span></a>
-        <a class="btn btn-yellow" href="https://wa.me/34621253470" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-yellow" href="https://wa.me/34621253470" target="_blank" rel="noopener" data-umami-event="whatsapp" data-umami-event-pagina="inici">WhatsApp</a>
       </div>
     </div>
   </section>
@@ -1487,7 +1489,7 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
       </div>
       <div class="cta-row">
         <a class="btn btn-solid" href="#contacte"><span lang="ca">Contacta'ns</span><span lang="es">Contáctanos</span><span lang="en">Contact us</span></a>
-        <a class="btn btn-yellow" href="https://wa.me/34621253470" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-yellow" href="https://wa.me/34621253470" target="_blank" rel="noopener" data-umami-event="whatsapp" data-umami-event-pagina="serveis">WhatsApp</a>
       </div>
     </div>
   </section>
@@ -1507,11 +1509,11 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
     <div class="wrap contact-grid">
       <div class="phones">
         <div class="phone">
-          <a class="num" href="tel:+34621253470">621 25 34 70</a>
+          <a class="num" href="tel:+34621253470" data-umami-event="trucada" data-umami-event-pagina="contacte">621 25 34 70</a>
           <button type="button" class="copy" id="copy-1" data-copy="621253470"><span lang="ca">Copiar</span><span lang="es">Copiar</span><span lang="en">Copy</span></button>
         </div>
-        <a class="btn btn-yellow" href="https://wa.me/34621253470" target="_blank" rel="noopener"><span lang="ca">Escriu-nos per WhatsApp</span><span lang="es">Escríbenos por WhatsApp</span><span lang="en">Message us on WhatsApp</span></a>
-        <p class="mail"><span lang="ca">O per correu:</span><span lang="es">O por correo:</span><span lang="en">Or by email:</span> <a href="mailto:slinko.business@gmail.com">slinko.business@gmail.com</a></p>
+        <a class="btn btn-yellow" href="https://wa.me/34621253470" target="_blank" rel="noopener" data-umami-event="whatsapp" data-umami-event-pagina="contacte"><span lang="ca">Escriu-nos per WhatsApp</span><span lang="es">Escríbenos por WhatsApp</span><span lang="en">Message us on WhatsApp</span></a>
+        <p class="mail"><span lang="ca">O per correu:</span><span lang="es">O por correo:</span><span lang="en">Or by email:</span> <a href="mailto:slinko.business@gmail.com" data-umami-event="correu" data-umami-event-pagina="contacte">slinko.business@gmail.com</a></p>
         <dl class="company">
           <div><dt><span lang="ca">Raó social</span><span lang="es">Razón social</span><span lang="en">Company</span></dt><dd>Grupo Àlvarez Marín SCP</dd></div>
           <div><dt><span lang="ca">Marca</span><span lang="es">Marca</span><span lang="en">Brand</span></dt><dd>Slinko</dd></div>
@@ -1598,9 +1600,10 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
         <p><span lang="ca">El temps necessari per atendre la teva consulta o mentre duri la relació comercial, i després el que exigeixi la llei.</span><span lang="es">El tiempo necesario para atender tu consulta o mientras dure la relación comercial, y después lo que exija la ley.</span><span lang="en">For as long as needed to handle your enquiry or while the business relationship lasts, and afterwards for as long as the law requires.</span></p>
         <h2><span lang="ca">Amb qui les compartim</span><span lang="es">Con quién las compartimos</span><span lang="en">Who we share it with</span></h2>
         <p><span lang="ca">No les venem ni les cedim a tercers, excepte quan ho exigeixi la llei.</span><span lang="es">No las vendemos ni las cedemos a terceros, salvo cuando lo exija la ley.</span><span lang="en">We do not sell or pass it on to third parties, except where required by law.</span></p>
+        <p><span lang="ca">Per comptar les visites del web fem servir Umami (Umami Software, Inc.), que només ens dona estadístiques anònimes i agregades, sense cookies. Ho expliquem a la política de cookies.</span><span lang="es">Para contar las visitas de la web usamos Umami (Umami Software, Inc.), que solo nos da estadísticas anónimas y agregadas, sin cookies. Lo explicamos en la política de cookies.</span><span lang="en">To count website visits we use Umami (Umami Software, Inc.), which only gives us anonymous, aggregated statistics, without cookies. See the cookie policy for details.</span></p>
         <h2><span lang="ca">Els teus drets</span><span lang="es">Tus derechos</span><span lang="en">Your rights</span></h2>
         <p><span lang="ca">Pots demanar accedir a les teves dades, rectificar-les, suprimir-les, limitar-ne o oposar-te al tractament i demanar-ne la portabilitat escrivint a slinko.business@gmail.com. Si creus que no les tractem bé, pots reclamar a l'Agència Espanyola de Protecció de Dades (aepd.es).</span><span lang="es">Puedes pedir acceder a tus datos, rectificarlos, suprimirlos, limitar u oponerte a su tratamiento y pedir su portabilidad escribiendo a slinko.business@gmail.com. Si crees que no los tratamos bien, puedes reclamar a la Agencia Española de Protección de Datos (aepd.es).</span><span lang="en">You can ask to access, correct or delete your data, restrict or object to its processing, and request its portability by writing to slinko.business@gmail.com. If you believe we are not handling it properly, you can complain to the Spanish Data Protection Agency (aepd.es).</span></p>
-        <p class="updated"><span lang="ca">Última actualització: novembre de 2026</span><span lang="es">Última actualización: noviembre de 2026</span><span lang="en">Last updated: November 2026</span></p>
+        <p class="updated"><span lang="ca">Última actualització: desembre de 2026</span><span lang="es">Última actualización: diciembre de 2026</span><span lang="en">Last updated: December 2026</span></p>
       </article>
     </div>
   </section>
@@ -1617,7 +1620,9 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
   <section class="legal">
     <div class="wrap">
       <article>
-        <p><span lang="ca">Aquest web no fa servir cookies publicitàries ni d'analítica, i no et seguim mentre navegues.</span><span lang="es">Esta web no usa cookies publicitarias ni de analítica, y no te seguimos mientras navegas.</span><span lang="en">This website does not use advertising or analytics cookies, and we do not track you while you browse.</span></p>
+        <p><span lang="ca">Aquest web no fa servir cookies publicitàries ni d'analítica, i no et seguim per altres webs.</span><span lang="es">Esta web no usa cookies publicitarias ni de analítica, y no te seguimos por otras webs.</span><span lang="en">This website does not use advertising or analytics cookies, and we do not track you across other websites.</span></p>
+        <h2><span lang="ca">Estadístiques de visites</span><span lang="es">Estadísticas de visitas</span><span lang="en">Visit statistics</span></h2>
+        <p><span lang="ca">Per saber com es fa servir el web i millorar-lo, comptem les visites amb Umami, una eina d'estadístiques que no fa servir cookies ni guarda res al teu navegador. Només veiem dades generals i anònimes: quines pàgines es visiten, des d'on s'arriba (per exemple, Google o Instagram), el tipus de dispositiu i navegador, l'idioma i el país o la ciutat aproximada. No sabem qui ets i no fem servir aquestes dades per a publicitat.</span><span lang="es">Para saber cómo se usa la web y mejorarla, contamos las visitas con Umami, una herramienta de estadísticas que no usa cookies ni guarda nada en tu navegador. Solo vemos datos generales y anónimos: qué páginas se visitan, desde dónde se llega (por ejemplo, Google o Instagram), el tipo de dispositivo y navegador, el idioma y el país o la ciudad aproximada. No sabemos quién eres y no usamos estos datos para publicidad.</span><span lang="en">To understand how the website is used and improve it, we count visits with Umami, a statistics tool that does not use cookies or store anything in your browser. We only see general, anonymous data: which pages are visited, where visitors come from (for example, Google or Instagram), device and browser type, language and approximate country or city. We do not know who you are and we do not use this data for advertising.</span></p>
         <h2><span lang="ca">Què guardem al teu navegador</span><span lang="es">Qué guardamos en tu navegador</span><span lang="en">What we store in your browser</span></h2>
         <ul>
           <li><span lang="ca"><strong>Idioma:</strong> recordem l'idioma que has triat perquè no l'hagis de tornar a triar. És una dada tècnica, no t'identifica i no requereix consentiment.</span><span lang="es"><strong>Idioma:</strong> recordamos el idioma que has elegido para que no tengas que volver a elegirlo. Es un dato técnico, no te identifica y no requiere consentimiento.</span><span lang="en"><strong>Language:</strong> we remember the language you chose so you don't have to choose it again. It is technical data, does not identify you and does not require consent.</span></li>
@@ -1626,7 +1631,7 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
         <p><span lang="ca">Les tipografies del web es carreguen des de Google Fonts. Si fas clic a l'enllaç de WhatsApp, passes a fer servir aquell servei amb les seves pròpies condicions.</span><span lang="es">Las tipografías de la web se cargan desde Google Fonts. Si haces clic en el enlace de WhatsApp, pasas a usar ese servicio con sus propias condiciones.</span><span lang="en">The website's fonts are loaded from Google Fonts. If you click the WhatsApp link, you start using that service under its own terms.</span></p>
         <h2><span lang="ca">Com esborrar-ho</span><span lang="es">Cómo borrarlo</span><span lang="en">How to delete it</span></h2>
         <p><span lang="ca">Pots esborrar les dades guardades des de la configuració del teu navegador en qualsevol moment.</span><span lang="es">Puedes borrar los datos guardados desde la configuración de tu navegador en cualquier momento.</span><span lang="en">You can delete the stored data from your browser settings at any time.</span></p>
-        <p class="updated"><span lang="ca">Última actualització: novembre de 2026</span><span lang="es">Última actualización: noviembre de 2026</span><span lang="en">Last updated: November 2026</span></p>
+        <p class="updated"><span lang="ca">Última actualització: desembre de 2026</span><span lang="es">Última actualización: diciembre de 2026</span><span lang="en">Last updated: December 2026</span></p>
       </article>
     </div>
   </section>
@@ -1681,6 +1686,13 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
     es: { inici: 'Slinko · Más reseñas y clientes para tu negocio', serveis: 'Servicios · Slinko', testimonis: 'Testimonios · Slinko', contacte: 'Contacto · Slinko', 'avis-legal': 'Aviso legal · Slinko', privacitat: 'Privacidad · Slinko', cookies: 'Cookies · Slinko' }
   };
   var current = 'inici';
+  var lastTracked = null;
+  window.slkTrack = function () {
+    if (!window.umami || lastTracked === current) return;
+    lastTracked = current;
+    var u = '/' + (current === 'inici' ? '' : current) + location.search;
+    window.umami.track(function (p) { p.url = u; p.title = document.title; return p; });
+  };
 
   function route() {
     var h = (location.hash || '').slice(1);
@@ -1692,6 +1704,7 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
       if (a.dataset.nav === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     setTitle();
+    window.slkTrack();
     applyFilter(h);
     var el = anchors[h] ? document.getElementById(h) : null;
     if (el) {
@@ -1735,7 +1748,10 @@ footer .legalrow { border-top: 0; padding-top: 4px; }
   try { saved = localStorage.getItem('slinko-lang'); } catch (e) {}
   setLang(saved === 'es' || saved === 'en' ? saved : 'ca');
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.dataset.setLang); });
+    b.addEventListener('click', function () {
+      setLang(b.dataset.setLang);
+      if (window.umami) window.umami.track('idioma', { idioma: b.dataset.setLang });
+    });
   });
   window.addEventListener('hashchange', route);
   route();
