@@ -104,11 +104,11 @@ footer a{padding-block:6px}
 }
 </style>
 <script>
-// Idioma: ?lang=, el que ja havia triat, o el del mòbil. S'aplica abans de pintar.
+// Idioma: ?lang=, el que ja havia triat, o català. S'aplica abans de pintar.
 (function () {
   var l = (location.search.match(/[?&]lang=(ca|es)\b/) || [])[1];
   try { l = l || localStorage.getItem('slinko-lang'); } catch (e) {}
-  if (l !== 'ca' && l !== 'es') l = /^es/i.test(navigator.language || '') ? 'es' : 'ca';
+  if (l !== 'ca' && l !== 'es') l = 'ca';
   document.documentElement.lang = l;
 })();
 </script>
