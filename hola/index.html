@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parlem? · ¿Hablamos? · Slinko</title>
+<meta name="description" content="Reserva una trucada de 20 minuts amb Slinko. / Reserva una llamada de 20 minutos con Slinko.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://slinko.es/hola/">
+<meta property="og:title" content="Més clients, menys feina · Slinko">
+<meta property="og:description" content="Reserva una trucada de 20 minuts. / Reserva una llamada de 20 minutos.">
+<meta property="og:url" content="https://slinko.es/hola/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://slinko.es/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hankengrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Estadístiques de visites (Umami, sense cookies) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8fb703a8-3ec3-4b0d-bb0b-8f6de6ef44e8" data-domains="slinko.es,www.slinko.es"></script>
+<style>
+@font-face{font-family:'Hanken Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/hankengrotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:600 900;font-display:swap;src:url(/fonts/sourceserif4-latin.woff2) format('woff2')}
+:root{
+  --bg:#fff;--fg:#111110;--muted:#5d5b55;--line:#e4e2dc;--field:#8b887f;--soft:#f6f5f1;
+  --accent:#ff2a3d;--error:#b80f22;
+  --display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.5 var(--body);-webkit-font-smoothing:antialiased}
+html[lang="ca"] [lang="es"],html[lang="es"] body [lang="ca"]{display:none!important}
+h1,h2,p,fieldset{margin:0}
+h1,h2,.wordmark{font-family:var(--display);font-weight:900;letter-spacing:-.022em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px;border-radius:4px}
+header,main,footer{width:100%;max-width:1040px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+
+header{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+.wordmark{font-size:1.75rem;line-height:1;text-decoration:none}
+.wordmark i{font-style:normal;color:var(--accent)}
+.langs{display:flex}
+.langs button{font:600 .9375rem/1 var(--body);background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:14px 8px 9px;margin-left:8px;cursor:pointer}
+.langs button[aria-pressed="true"]{color:var(--fg);border-color:var(--accent)}
+
+main{flex:1;display:grid;gap:28px;align-content:start;padding-block:20px 48px}
+h1{font-size:clamp(2.7rem,12.5vw,4.9rem);line-height:.98}
+h1 span span{display:block}
+mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) 0 86%/100% .16em no-repeat;padding-right:.04em}
+.lede{margin-top:18px;max-width:34ch;font-size:1.1875rem;color:var(--muted)}
+
+.panel{min-width:0}
+.panel h2{font-size:1.625rem;line-height:1.15}
+.panel h2:focus{outline:0}
+.hint{color:var(--muted);margin-top:6px}
+.field{margin-top:18px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input{width:100%;height:54px;padding:0 16px;font:500 1.0625rem var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--field);border-radius:12px;appearance:none}
+.field input:focus{outline:3px solid var(--fg);outline-offset:0;border-color:var(--fg)}
+.field input[aria-invalid="true"]{border-color:var(--error)}
+.err{color:var(--error);font-weight:600;font-size:.9375rem;margin-top:6px}
+.trap{position:absolute;left:-9999px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:22px;padding:12px 22px;font:600 1.125rem/1.25 var(--body);text-align:center;text-decoration:none;color:var(--bg);background:var(--fg);border:2px solid var(--fg);border-radius:999px;cursor:pointer}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:default;transform:none}
+.btn-line{background:var(--bg);color:var(--fg)}
+.legal{margin-top:14px;font-size:.875rem;color:var(--muted)}
+.notice{margin-top:18px;padding:14px 16px;border:1.5px solid var(--error);border-radius:12px}
+.notice a{font-weight:600}
+
+fieldset{border:0;padding:0;min-width:0;margin-top:22px}
+legend{font-weight:600;padding:0;margin-bottom:10px}
+.days{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:4px 20px 10px;scroll-padding-inline:20px;scroll-snap-type:x proximity}
+.pick{position:relative;flex:none;scroll-snap-align:start}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:block;text-align:center;border:1.5px solid var(--field);border-radius:12px;pointer-events:none}
+.day span{width:70px;padding:9px 0 10px;font-size:.875rem;line-height:1.25;color:var(--muted)}
+.day b{display:block;font:900 1.625rem/1.15 var(--display);color:var(--fg)}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.time span{padding:12px 0;font-weight:600;font-variant-numeric:tabular-nums}
+.pick input:checked+span,.pick input:checked+span b{background:var(--fg);color:var(--bg)}
+.pick input:checked+span{border-color:var(--fg)}
+.pick input:focus-visible+span{outline:3px solid var(--fg);outline-offset:3px}
+.part{font-size:.9375rem;color:var(--muted);margin:16px 0 8px}
+.part:first-child{margin-top:0}
+
+.when{margin-top:16px;padding:18px 0;border-block:2px solid var(--fg);font:900 1.75rem/1.2 var(--display);letter-spacing:-.015em}
+.done p{margin-top:14px}
+.done strong{white-space:nowrap}
+
+footer{padding-block:18px max(22px,env(safe-area-inset-bottom));font-size:.875rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 18px}
+footer a{padding-block:6px}
+
+/* Al mòbil, un cop deixades les dades, només es veu el pas que toca. */
+@media (max-width:859px){main:not([data-step="lead"]) .intro{display:none}}
+@media (min-width:860px){
+  main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;padding-block:7vh 64px}
+  .days{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+  .pick:hover span{border-color:var(--fg)}
+}
+</style>
+<script>
+// Idioma: ?lang=, el que ja havia triat, o el del mòbil. S'aplica abans de pintar.
+(function () {
+  var l = (location.search.match(/[?&]lang=(ca|es)\b/) || [])[1];
+  try { l = l || localStorage.getItem('slinko-lang'); } catch (e) {}
+  if (l !== 'ca' && l !== 'es') l = /^es/i.test(navigator.language || '') ? 'es' : 'ca';
+  document.documentElement.lang = l;
+})();
+</script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="/">Slinko<i>.</i></a>
+  <div class="langs" role="group" aria-label="Idioma">
+    <button type="button" data-lang="ca">Català</button>
+    <button type="button" data-lang="es">Castellano</button>
+  </div>
+</header>
+
+<main data-step="lead">
+  <div class="intro">
+    <h1>
+      <span lang="ca"><span>Més clients,</span> <mark>menys feina.</mark></span>
+      <span lang="es"><span>Más clientes,</span> <mark>menos trabajo.</mark></span>
+    </h1>
+    <p class="lede">
+      <span lang="ca">Explica'ns el teu negoci en una trucada de 20 minuts i et direm com et podem ajudar. Sense cost ni compromís.</span>
+      <span lang="es">Cuéntanos tu negocio en una llamada de 20 minutos y te diremos cómo podemos ayudarte. Sin coste ni compromiso.</span>
+    </p>
+  </div>
+
+  <div class="panel">
+    <!-- 1. Dades -->
+    <form id="lead" novalidate>
+      <h2><span lang="ca">A qui truquem?</span><span lang="es">¿A quién llamamos?</span></h2>
+      <div class="field">
+        <label for="name"><span lang="ca">El teu nom</span><span lang="es">Tu nombre</span></label>
+        <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="name-err">
+        <p class="err" id="name-err" hidden><span lang="ca">Escriu el teu nom.</span><span lang="es">Escribe tu nombre.</span></p>
+      </div>
+      <div class="field">
+        <label for="business"><span lang="ca">El teu negoci</span><span lang="es">Tu negocio</span></label>
+        <input id="business" name="business" autocomplete="organization" maxlength="100" aria-describedby="business-err">
+        <p class="err" id="business-err" hidden><span lang="ca">Escriu el nom del negoci.</span><span lang="es">Escribe el nombre del negocio.</span></p>
+      </div>
+      <div class="field">
+        <label for="phone"><span lang="ca">El teu telèfon</span><span lang="es">Tu teléfono</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="phone-err">
+        <p class="err" id="phone-err" hidden><span lang="ca">Revisa el telèfon: han de ser 9 xifres.</span><span lang="es">Revisa el teléfono: tienen que ser 9 cifras.</span></p>
+      </div>
+      <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit"><span lang="ca">Triar dia i hora</span><span lang="es">Elegir día y hora</span></button>
+      <p class="legal">
+        <span lang="ca">En continuar, Slinko (Grupo Àlvarez Marín SCP) guarda aquestes dades per trucar-te i res més. <a href="/#privacitat" target="_blank" rel="noopener">Privacitat</a></span>
+        <span lang="es">Al continuar, Slinko (Grupo Àlvarez Marín SCP) guarda estos datos para llamarte y nada más. <a href="/#privacitat" target="_blank" rel="noopener">Privacidad</a></span>
+      </p>
+    </form>
+
+    <!-- 2. Agenda -->
+    <form id="agenda" hidden>
+      <h2 tabindex="-1"><span lang="ca">Quan et truquem?</span><span lang="es">¿Cuándo te llamamos?</span></h2>
+      <p class="hint"><span lang="ca">Tria el moment que et vagi millor.</span><span lang="es">Elige el momento que mejor te vaya.</span></p>
+      <fieldset>
+        <legend><span lang="ca">Dia</span><span lang="es">Día</span></legend>
+        <div class="days" id="days"></div>
+      </fieldset>
+      <fieldset>
+        <legend><span lang="ca">Hora</span><span lang="es">Hora</span></legend>
+        <div id="times"></div>
+      </fieldset>
+      <button class="btn" type="submit" id="confirm" disabled></button>
+    </form>
+
+    <!-- 3. Fet -->
+    <div id="done" class="done" hidden>
+      <h2 tabindex="-1"><span lang="ca">Fet, ja tens hora.</span><span lang="es">Hecho, ya tienes hora.</span></h2>
+      <p class="when" id="when"></p>
+      <p><span lang="ca">Et trucarem al <strong data-phone></strong> des del <strong>621 25 34 70</strong>. Desa't el número i sabràs que som nosaltres.</span><span lang="es">Te llamaremos al <strong data-phone></strong> desde el <strong>621 25 34 70</strong>. Guárdate el número y sabrás que somos nosotros.</span></p>
+      <a class="btn btn-line" id="gcal" target="_blank" rel="noopener"><span lang="ca">Afegir a Google Calendar</span><span lang="es">Añadir a Google Calendar</span></a>
+      <p class="hint"><span lang="ca">Has de canviar l'hora? <a data-wa="canvi">Escriu-nos per WhatsApp</a>.</span><span lang="es">¿Necesitas cambiar la hora? <a data-wa="canvi">Escríbenos por WhatsApp</a>.</span></p>
+    </div>
+
+    <!-- Dades desades però sense agenda disponible -->
+    <div id="saved" class="done" hidden>
+      <h2 tabindex="-1"><span lang="ca">Ja tenim les teves dades.</span><span lang="es">Ya tenemos tus datos.</span></h2>
+      <p><span lang="ca">Ara mateix no podem mostrar l'agenda. Et trucarem al <strong data-phone></strong> per trobar una hora, o si ho prefereixes <a data-wa="hora">escriu-nos per WhatsApp</a>.</span><span lang="es">Ahora mismo no podemos mostrar la agenda. Te llamaremos al <strong data-phone></strong> para buscar una hora, o si lo prefieres <a data-wa="hora">escríbenos por WhatsApp</a>.</span></p>
+    </div>
+
+    <div class="notice" id="notice" role="alert" hidden></div>
+  </div>
+</main>
+
+<footer>
+  <a href="/#avis-legal"><span lang="ca">Avís legal</span><span lang="es">Aviso legal</span></a>
+  <a href="/#privacitat"><span lang="ca">Privacitat</span><span lang="es">Privacidad</span></a>
+  <a href="tel:+34621253470">621 25 34 70</a>
+</footer>
+
+<script>
+(function () {
+  // Servidor on es guarden les dades i l'agenda (repositori slinko-recepci-, a Railway).
+  var API = 'https://slinko-recepci-production.up.railway.app/api/public/slinko';
+  var WA = 'https://wa.me/34621253470?text=';
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { lead: null, leadId: null, days: [], date: null, time: null };
+
+  var T = {
+    ca: {
+      locale: 'ca-ES', morning: 'Matí', afternoon: 'Tarda', pickTime: 'Tria una hora',
+      confirm: function (w) { return 'Reservar ' + w; }, at: function (h) { return (/^(01|13):/.test(h) ? 'a la ' : 'a les ') + h; },
+      sending: 'Un moment…', taken: 'Aquesta hora s\'acaba d\'ocupar. Tria\'n una altra.',
+      already: 'Ja tens una trucada reservada amb aquest telèfon. Per canviar-la, <a>escriu-nos per WhatsApp</a>.',
+      fail: 'No s\'ha pogut enviar. Torna-ho a provar o <a>escriu-nos per WhatsApp</a>.',
+      event: 'Trucada amb Slinko', eventText: 'Et trucarem des del 621 25 34 70.',
+      waLead: function (l) { return 'Hola! Soc ' + l.name + ', de ' + l.business + '. M\'agradaria parlar amb vosaltres.'; },
+      waChange: function (l) { return 'Hola! Soc ' + l.name + ', de ' + l.business + '. Voldria canviar l\'hora de la trucada.'; }
+    },
+    es: {
+      locale: 'es-ES', morning: 'Mañana', afternoon: 'Tarde', pickTime: 'Elige una hora',
+      confirm: function (w) { return 'Reservar ' + w; }, at: function (h) { return (/^(01|13):/.test(h) ? 'a la ' : 'a las ') + h; },
+      sending: 'Un momento…', taken: 'Esa hora se acaba de ocupar. Elige otra.',
+      already: 'Ya tienes una llamada reservada con este teléfono. Para cambiarla, <a>escríbenos por WhatsApp</a>.',
+      fail: 'No se ha podido enviar. Vuelve a probarlo o <a>escríbenos por WhatsApp</a>.',
+      event: 'Llamada con Slinko', eventText: 'Te llamaremos desde el 621 25 34 70.',
+      waLead: function (l) { return '¡Hola! Soy ' + l.name + ', de ' + l.business + '. Me gustaría hablar con vosotros.'; },
+      waChange: function (l) { return '¡Hola! Soy ' + l.name + ', de ' + l.business + '. Querría cambiar la hora de la llamada.'; }
+    }
+  };
+  var t = function () { return T[root.lang]; };
+  var track = function (name) { if (window.umami) window.umami.track(name, { idioma: root.lang }); };
+
+  // Les dates arriben com a dia i hora de Barcelona: es formaten sense convertir-les de fus horari.
+  var fmt = function (date, opts) { opts.timeZone = 'UTC'; return new Intl.DateTimeFormat(t().locale, opts).format(new Date(date + 'T12:00:00Z')); };
+  var longDate = function (d) { return fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); };
+  var prettyPhone = function (p) { var d = p.replace(/\D/g, '').replace(/^(00)?34(?=\d{9}$)/, ''); return d.length === 9 ? d.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4') : p; };
+
+  function api(path, body) {
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 15000);
+    return fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal } : { signal: ctl.signal })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message); return j; }); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // kind: 'taken' | 'already' | 'fail'. L'enllaç de WhatsApp porta el missatge ja escrit.
+  function notice(kind) {
+    state.notice = kind;
+    $('notice').hidden = !kind;
+    if (!kind) return;
+    $('notice').innerHTML = t()[kind];
+    var a = $('notice').querySelector('a');
+    if (a) { a.href = WA + encodeURIComponent(kind === 'already' ? t().waChange(state.lead) : t().waLead(state.lead)); a.target = '_blank'; a.rel = 'noopener'; }
+  }
+
+  function show(id) {
+    ['lead', 'agenda', 'done', 'saved'].forEach(function (x) { $(x).hidden = x !== id; });
+    document.querySelector('main').dataset.step = id;
+    notice(null);
+    paint();
+    var h = $(id).querySelector('h2');
+    h.focus({ preventScroll: true });
+    window.scrollTo({ top: Math.max(0, h.getBoundingClientRect().top + scrollY - 20) });
+  }
+
+  function option(group, value, html, checked, cls, onpick) {
+    var label = document.createElement('label'), input = document.createElement('input'), span = document.createElement('span');
+    label.className = 'pick ' + cls;
+    input.type = 'radio'; input.name = group; input.value = value; input.checked = checked;
+    input.onchange = function () { onpick(value); };
+    span.innerHTML = html;
+    label.append(input, span);
+    return label;
+  }
+
+  function paintTimes() {
+    var box = $('times'); box.textContent = '';
+    var day = state.days.find(function (d) { return d.date === state.date; });
+    [[t().morning, function (h) { return h < '14:00'; }], [t().afternoon, function (h) { return h >= '14:00'; }]].forEach(function (part) {
+      var list = (day ? day.times : []).filter(part[1]);
+      if (!list.length) return;
+      var p = document.createElement('p'); p.className = 'part'; p.textContent = part[0];
+      var grid = document.createElement('div'); grid.className = 'times';
+      list.forEach(function (h) { grid.append(option('time', h, h, h === state.time, 'time', function (v) { state.time = v; notice(null); paintConfirm(); })); });
+      box.append(p, grid);
+    });
+    paintConfirm();
+  }
+
+  function paintConfirm() {
+    var b = $('confirm');
+    b.disabled = !state.time;
+    b.textContent = state.time ? t().confirm(fmt(state.date, { weekday: 'long', day: 'numeric' }).replace(',', '') + ' ' + t().at(state.time)) : t().pickTime;
+  }
+
+  // Torna a escriure tot el que depèn de l'idioma o de les dades.
+  function paint() {
+    document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === root.lang); });
+    if (state.notice) notice(state.notice);
+    if (!state.lead) return;
+    document.querySelectorAll('[data-phone]').forEach(function (e) { e.textContent = prettyPhone(state.lead.phone); });
+    document.querySelectorAll('[data-wa]').forEach(function (a) {
+      a.href = WA + encodeURIComponent(a.dataset.wa === 'canvi' ? t().waChange(state.lead) : t().waLead(state.lead)); a.target = '_blank'; a.rel = 'noopener';
+    });
+    if (!$('agenda').hidden) {
+      var box = $('days'), x = box.scrollLeft; box.textContent = '';
+      state.days.forEach(function (d) {
+        var html = fmt(d.date, { weekday: 'short' }).replace('.', '') + '<b>' + Number(d.date.slice(8)) + '</b>' + fmt(d.date, { month: 'short' }).replace('.', '').replace(/^de |^d[’']/, '');
+        box.append(option('day', d.date, html, d.date === state.date, 'day', function (v) { state.date = v; state.time = null; notice(null); paintTimes(); }));
+      });
+      box.scrollLeft = x;
+      paintTimes();
+    }
+    if (state.booked) {
+      $('when').innerHTML = longDate(state.date).replace(/^./, function (c) { return c.toUpperCase(); }) + '<br>' + t().at(state.time);
+      var z = function (iso) { return iso.replace(/[-:]|\.\d+/g, ''); };
+      $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t().event) + '&dates=' + z(state.booked.start) + '/' + z(state.booked.end) + '&details=' + encodeURIComponent(t().eventText);
+    }
+  }
+
+  function loadDays() {
+    return api('/slots').then(function (r) {
+      state.days = r.days; state.time = null;
+      if (!r.days.some(function (d) { return d.date === state.date; })) state.date = r.days.length ? r.days[0].date : null;
+      if (!r.days.length) throw new Error('empty');
+    });
+  }
+
+  function busy(btn, on) {
+    if (on) { btn.dataset.html = btn.innerHTML; btn.disabled = true; btn.textContent = t().sending; }
+    else { btn.disabled = false; btn.innerHTML = btn.dataset.html; }
+  }
+
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.onclick = function () {
+      root.lang = b.dataset.lang;
+      try { localStorage.setItem('slinko-lang', root.lang); } catch (e) {}
+      paint();
+    };
+  });
+
+  var valid = {
+    name: function (v) { return v.length >= 2; },
+    business: function (v) { return v.length >= 2; },
+    phone: function (v) { var d = v.replace(/\D/g, '').replace(/^00/, ''); return /^[+0]/.test(v) ? d.length >= 10 && d.length <= 15 : /^([6-9]\d{8}|34[6-9]\d{8})$/.test(d); }
+  };
+  function check(id) {
+    var el = $(id), ok = valid[id](el.value.trim());
+    el.setAttribute('aria-invalid', !ok); $(id + '-err').hidden = ok;
+    return ok;
+  }
+  Object.keys(valid).forEach(function (id) {
+    $(id).addEventListener('input', function () { if ($(id).getAttribute('aria-invalid') === 'true') check(id); });
+  });
+
+  $('lead').onsubmit = function (e) {
+    e.preventDefault();
+    var bad = Object.keys(valid).filter(function (id) { return !check(id); });
+    if (bad.length) return $(bad[0]).focus();
+    var btn = this.querySelector('.btn');
+    state.lead = { name: $('name').value.trim(), business: $('business').value.trim(), phone: $('phone').value.trim(), lang: root.lang, website: this.website.value };
+    notice(null); busy(btn, true);
+    api('/lead', state.lead).then(function (r) {
+      state.leadId = r.leadId; track('landing_dades');
+      return loadDays().then(function () { show('agenda'); }, function () { show('saved'); });
+    }).catch(function (err) {
+      if (err.message === 'bad_phone') { $('phone').setAttribute('aria-invalid', true); $('phone-err').hidden = false; $('phone').focus(); }
+      else notice('fail');
+    }).finally(function () { busy(btn, false); });
+  };
+
+  $('agenda').onsubmit = function (e) {
+    e.preventDefault();
+    if (!state.time || $('confirm').disabled) return;
+    notice(null); busy($('confirm'), true);
+    api('/book', { leadId: state.leadId, date: state.date, time: state.time }).then(function (r) {
+      state.booked = r; track('landing_trucada'); show('done');
+    }).catch(function (err) {
+      if (err.message === 'slot_taken') return loadDays().then(function () { paint(); notice('taken'); }, function () { show('saved'); });
+      paintConfirm(); notice(err.message === 'already_booked' ? 'already' : 'fail');
+    });
+  };
+
+  paint();
+})();
+</script>
+</body>
+</html>
