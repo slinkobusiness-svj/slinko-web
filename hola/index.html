@@ -66,7 +66,7 @@ mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) 0 86%
 .field input[aria-invalid="true"]{border-color:var(--error)}
 .err{color:var(--error);font-weight:600;font-size:.9375rem;margin-top:6px}
 .trap{position:absolute;left:-9999px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:22px;padding:12px 22px;font:600 1.125rem/1.25 var(--body);text-align:center;text-decoration:none;color:var(--bg);background:var(--fg);border:2px solid var(--fg);border-radius:999px;cursor:pointer}
+.btn{text-wrap:balance;display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:22px;padding:12px 22px;font:600 1.125rem/1.25 var(--body);text-align:center;text-decoration:none;color:var(--bg);background:var(--fg);border:2px solid var(--fg);border-radius:999px;cursor:pointer}
 .btn:active{transform:scale(.985)}
 .btn[disabled]{background:var(--soft);border-color:var(--line);color:var(--muted);cursor:default;transform:none}
 .btn-line{background:var(--bg);color:var(--fg)}
@@ -76,15 +76,21 @@ mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) 0 86%
 
 fieldset{border:0;padding:0;min-width:0;margin-top:22px}
 legend{font-weight:600;padding:0;margin-bottom:10px}
-.days{display:flex;gap:8px;overflow-x:auto;margin-inline:-20px;padding:4px 20px 10px;scroll-padding-inline:20px;scroll-snap-type:x proximity}
-.pick{position:relative;flex:none;scroll-snap-align:start}
+.cal-head{display:flex;align-items:center;justify-content:space-between}
+.cal-head p{font:900 1.25rem/1.2 var(--display)}
+.cal-head button{width:46px;height:46px;display:grid;place-items:center;background:none;border:1.5px solid var(--field);border-radius:50%;color:var(--fg);cursor:pointer}
+.cal-head button:disabled{border-color:var(--line);color:var(--line);cursor:default}
+.cal-head svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-variant-numeric:tabular-nums}
+.cal-week{margin:14px 0 4px;text-align:center;font-size:.875rem;color:var(--muted)}
+.off{display:grid;place-items:center;height:46px;color:#a19e95}
+.pick{position:relative}
 .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pick span{display:block;text-align:center;border:1.5px solid var(--field);border-radius:12px;pointer-events:none}
-.day span{width:70px;padding:9px 0 10px;font-size:.875rem;line-height:1.25;color:var(--muted)}
-.day b{display:block;font:900 1.625rem/1.15 var(--display);color:var(--fg)}
+.day span{display:grid;place-items:center;height:46px;font-weight:700}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .time span{padding:12px 0;font-weight:600;font-variant-numeric:tabular-nums}
-.pick input:checked+span,.pick input:checked+span b{background:var(--fg);color:var(--bg)}
+.pick input:checked+span{background:var(--fg);color:var(--bg)}
 .pick input:checked+span{border-color:var(--fg)}
 .pick input:focus-visible+span{outline:3px solid var(--fg);outline-offset:3px}
 .part{font-size:.9375rem;color:var(--muted);margin:16px 0 8px}
@@ -101,7 +107,6 @@ footer a{padding-block:6px}
 @media (max-width:859px){main:not([data-step="lead"]) .intro{display:none}}
 @media (min-width:860px){
   main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;padding-block:7vh 64px}
-  .days{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
   .pick:hover span{border-color:var(--fg)}
 }
 </style>
@@ -168,7 +173,13 @@ footer a{padding-block:6px}
       <p class="hint"><span lang="ca">Tria una estona tranquil·la, fora de l'hora punta del teu negoci.</span><span lang="es">Elige un rato tranquilo, fuera de la hora punta de tu negocio.</span></p>
       <fieldset>
         <legend><span lang="ca">Dia</span><span lang="es">Día</span></legend>
-        <div class="days" id="days"></div>
+        <div class="cal-head">
+          <button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <p id="month" aria-live="polite"></p>
+          <button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="cal cal-week" id="week" aria-hidden="true"></div>
+        <div class="cal" id="days"></div>
       </fieldset>
       <fieldset>
         <legend><span lang="ca">Hora</span><span lang="es">Hora</span></legend>
@@ -213,6 +224,7 @@ footer a{padding-block:6px}
 
   var T = {
     ca: {
+      week: ['dl', 'dt', 'dc', 'dj', 'dv', 'ds', 'dg'], prev: 'Mes anterior', next: 'Mes següent',
       locale: 'ca-ES', morning: 'Matí', afternoon: 'Tarda', pickTime: 'Tria una hora',
       confirm: function (w) { return 'Reservar ' + w; }, at: function (h) { return (/^(01|13):/.test(h) ? 'a la ' : 'a les ') + h; },
       sending: 'Un moment…', taken: 'Aquesta hora s\'acaba d\'ocupar. Tria\'n una altra.',
@@ -223,6 +235,7 @@ footer a{padding-block:6px}
       waChange: function (l) { return 'Hola! Soc ' + l.name + '. Voldria canviar l\'hora de la trucada.'; }
     },
     es: {
+      week: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], prev: 'Mes anterior', next: 'Mes siguiente',
       locale: 'es-ES', morning: 'Mañana', afternoon: 'Tarde', pickTime: 'Elige una hora',
       confirm: function (w) { return 'Reservar ' + w; }, at: function (h) { return (/^(01|13):/.test(h) ? 'a la ' : 'a las ') + h; },
       sending: 'Un momento…', taken: 'Esa hora se acaba de ocupar. Elige otra.',
@@ -279,6 +292,36 @@ footer a{padding-block:6px}
     return label;
   }
 
+  // Calendari del mes: només es poden triar els dies amb hores lliures.
+  function paintDays() {
+    var box = $('days'), ym = state.month, y = +ym.slice(0, 4), m = +ym.slice(5);
+    var name = fmt(ym + '-01', { month: 'long' });
+    $('month').textContent = name.charAt(0).toUpperCase() + name.slice(1) + ' ' + y;
+    $('week').innerHTML = t().week.map(function (d) { return '<span>' + d + '</span>'; }).join('');
+    $('prev').disabled = ym <= state.days[0].date.slice(0, 7);
+    $('next').disabled = ym >= state.days[state.days.length - 1].date.slice(0, 7);
+    $('prev').setAttribute('aria-label', t().prev); $('next').setAttribute('aria-label', t().next);
+    box.textContent = '';
+    var first = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7, last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (var n = 1; n <= last; n++) {
+      var date = ym + '-' + String(n).padStart(2, '0'), cell;
+      if (state.days.some(function (d) { return d.date === date; })) {
+        cell = option('day', date, n, date === state.date, 'day', function (v) { state.date = v; state.time = null; notice(null); paintTimes(); });
+        cell.firstChild.setAttribute('aria-label', longDate(date));
+      } else {
+        cell = document.createElement('span'); cell.className = 'off'; cell.textContent = n;
+      }
+      if (n === 1) cell.style.gridColumnStart = first + 1;
+      box.append(cell);
+    }
+  }
+  function moveMonth(step) {
+    var d = new Date(state.month + '-01T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + step);
+    state.month = d.toISOString().slice(0, 7); paintDays();
+  }
+  $('prev').onclick = function () { moveMonth(-1); };
+  $('next').onclick = function () { moveMonth(1); };
+
   function paintTimes() {
     var box = $('times'); box.textContent = '';
     var day = state.days.find(function (d) { return d.date === state.date; });
@@ -296,7 +339,7 @@ footer a{padding-block:6px}
   function paintConfirm() {
     var b = $('confirm');
     b.disabled = !state.time;
-    b.textContent = state.time ? t().confirm(fmt(state.date, { weekday: 'long', day: 'numeric' }).replace(',', '') + ' ' + t().at(state.time)) : t().pickTime;
+    b.textContent = state.time ? t().confirm(longDate(state.date) + ' ' + t().at(state.time)) : t().pickTime;
   }
 
   // Torna a escriure tot el que depèn de l'idioma o de les dades.
@@ -309,12 +352,7 @@ footer a{padding-block:6px}
       a.href = WA + encodeURIComponent(a.dataset.wa === 'canvi' ? t().waChange(state.lead) : t().waLead(state.lead)); a.target = '_blank'; a.rel = 'noopener';
     });
     if (!$('agenda').hidden) {
-      var box = $('days'), x = box.scrollLeft; box.textContent = '';
-      state.days.forEach(function (d) {
-        var html = fmt(d.date, { weekday: 'short' }).replace('.', '') + '<b>' + Number(d.date.slice(8)) + '</b>' + fmt(d.date, { month: 'short' }).replace('.', '').replace(/^de |^d[’']/, '');
-        box.append(option('day', d.date, html, d.date === state.date, 'day', function (v) { state.date = v; state.time = null; notice(null); paintTimes(); }));
-      });
-      box.scrollLeft = x;
+      paintDays();
       paintTimes();
     }
     if (state.booked) {
@@ -329,6 +367,7 @@ footer a{padding-block:6px}
       state.days = r.days; state.time = null;
       if (!r.days.some(function (d) { return d.date === state.date; })) state.date = r.days.length ? r.days[0].date : null;
       if (!r.days.length) throw new Error('empty');
+      state.month = state.date.slice(0, 7);
     });
   }
 
