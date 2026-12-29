@@ -53,6 +53,8 @@ h1 span span{display:block}
 mark{color:inherit;background:linear-gradient(var(--accent),var(--accent)) 0 86%/100% .16em no-repeat;padding-right:.04em}
 .lede{margin-top:18px;max-width:34ch;font-size:1.1875rem;color:var(--muted)}
 
+.avail{margin-top:16px;max-width:36ch}
+
 .panel{min-width:0}
 .panel h2{font-size:1.625rem;line-height:1.15}
 .panel h2:focus{outline:0}
@@ -80,7 +82,7 @@ legend{font-weight:600;padding:0;margin-bottom:10px}
 .pick span{display:block;text-align:center;border:1.5px solid var(--field);border-radius:12px;pointer-events:none}
 .day span{width:70px;padding:9px 0 10px;font-size:.875rem;line-height:1.25;color:var(--muted)}
 .day b{display:block;font:900 1.625rem/1.15 var(--display);color:var(--fg)}
-.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .time span{padding:12px 0;font-weight:600;font-variant-numeric:tabular-nums}
 .pick input:checked+span,.pick input:checked+span b{background:var(--fg);color:var(--bg)}
 .pick input:checked+span{border-color:var(--fg)}
@@ -132,6 +134,10 @@ footer a{padding-block:6px}
       <span lang="ca">Explica'ns el teu negoci en una trucada de 20 minuts i et direm com et podem ajudar. Sense cost ni compromís.</span>
       <span lang="es">Cuéntanos tu negocio en una llamada de 20 minutos y te diremos cómo podemos ayudarte. Sin coste ni compromiso.</span>
     </p>
+    <p class="avail">
+      <span lang="ca"><strong>De dimarts a divendres, de 8 a 20&nbsp;h.</strong> Tria una estona tranquil·la, fora de l'hora punta del teu negoci.</span>
+      <span lang="es"><strong>De martes a viernes, de 8 a 20&nbsp;h.</strong> Elige un rato tranquilo, fuera de la hora punta de tu negocio.</span>
+    </p>
   </div>
 
   <div class="panel">
@@ -142,11 +148,6 @@ footer a{padding-block:6px}
         <label for="name"><span lang="ca">El teu nom</span><span lang="es">Tu nombre</span></label>
         <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="name-err">
         <p class="err" id="name-err" hidden><span lang="ca">Escriu el teu nom.</span><span lang="es">Escribe tu nombre.</span></p>
-      </div>
-      <div class="field">
-        <label for="business"><span lang="ca">El teu negoci</span><span lang="es">Tu negocio</span></label>
-        <input id="business" name="business" autocomplete="organization" maxlength="100" aria-describedby="business-err">
-        <p class="err" id="business-err" hidden><span lang="ca">Escriu el nom del negoci.</span><span lang="es">Escribe el nombre del negocio.</span></p>
       </div>
       <div class="field">
         <label for="phone"><span lang="ca">El teu telèfon</span><span lang="es">Tu teléfono</span></label>
@@ -164,7 +165,7 @@ footer a{padding-block:6px}
     <!-- 2. Agenda -->
     <form id="agenda" hidden>
       <h2 tabindex="-1"><span lang="ca">Quan et truquem?</span><span lang="es">¿Cuándo te llamamos?</span></h2>
-      <p class="hint"><span lang="ca">Tria el moment que et vagi millor.</span><span lang="es">Elige el momento que mejor te vaya.</span></p>
+      <p class="hint"><span lang="ca">Tria una estona tranquil·la, fora de l'hora punta del teu negoci.</span><span lang="es">Elige un rato tranquilo, fuera de la hora punta de tu negocio.</span></p>
       <fieldset>
         <legend><span lang="ca">Dia</span><span lang="es">Día</span></legend>
         <div class="days" id="days"></div>
@@ -218,8 +219,8 @@ footer a{padding-block:6px}
       already: 'Ja tens una trucada reservada amb aquest telèfon. Per canviar-la, <a>escriu-nos per WhatsApp</a>.',
       fail: 'No s\'ha pogut enviar. Torna-ho a provar o <a>escriu-nos per WhatsApp</a>.',
       event: 'Trucada amb Slinko', eventText: 'Et trucarem des del 621 25 34 70.',
-      waLead: function (l) { return 'Hola! Soc ' + l.name + ', de ' + l.business + '. M\'agradaria parlar amb vosaltres.'; },
-      waChange: function (l) { return 'Hola! Soc ' + l.name + ', de ' + l.business + '. Voldria canviar l\'hora de la trucada.'; }
+      waLead: function (l) { return 'Hola! Soc ' + l.name + '. M\'agradaria parlar amb vosaltres.'; },
+      waChange: function (l) { return 'Hola! Soc ' + l.name + '. Voldria canviar l\'hora de la trucada.'; }
     },
     es: {
       locale: 'es-ES', morning: 'Mañana', afternoon: 'Tarde', pickTime: 'Elige una hora',
@@ -228,8 +229,8 @@ footer a{padding-block:6px}
       already: 'Ya tienes una llamada reservada con este teléfono. Para cambiarla, <a>escríbenos por WhatsApp</a>.',
       fail: 'No se ha podido enviar. Vuelve a probarlo o <a>escríbenos por WhatsApp</a>.',
       event: 'Llamada con Slinko', eventText: 'Te llamaremos desde el 621 25 34 70.',
-      waLead: function (l) { return '¡Hola! Soy ' + l.name + ', de ' + l.business + '. Me gustaría hablar con vosotros.'; },
-      waChange: function (l) { return '¡Hola! Soy ' + l.name + ', de ' + l.business + '. Querría cambiar la hora de la llamada.'; }
+      waLead: function (l) { return '¡Hola! Soy ' + l.name + '. Me gustaría hablar con vosotros.'; },
+      waChange: function (l) { return '¡Hola! Soy ' + l.name + '. Querría cambiar la hora de la llamada.'; }
     }
   };
   var t = function () { return T[root.lang]; };
@@ -346,7 +347,6 @@ footer a{padding-block:6px}
 
   var valid = {
     name: function (v) { return v.length >= 2; },
-    business: function (v) { return v.length >= 2; },
     phone: function (v) { var d = v.replace(/\D/g, '').replace(/^00/, ''); return /^[+0]/.test(v) ? d.length >= 10 && d.length <= 15 : /^([6-9]\d{8}|34[6-9]\d{8})$/.test(d); }
   };
   function check(id) {
@@ -363,7 +363,7 @@ footer a{padding-block:6px}
     var bad = Object.keys(valid).filter(function (id) { return !check(id); });
     if (bad.length) return $(bad[0]).focus();
     var btn = this.querySelector('.btn');
-    state.lead = { name: $('name').value.trim(), business: $('business').value.trim(), phone: $('phone').value.trim(), lang: root.lang, website: this.website.value };
+    state.lead = { name: $('name').value.trim(), phone: $('phone').value.trim(), lang: root.lang, website: this.website.value };
     notice(null); busy(btn, true);
     api('/lead', state.lead).then(function (r) {
       state.leadId = r.leadId; track('landing_dades');
